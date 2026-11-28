@@ -139,6 +139,46 @@ h6 {
   --sidebar-ring: #d79921;
 }
 
+html[data-theme="light"] {
+  color-scheme: light;
+  --page-background: #f7f4ed;
+  --background: #f7f4ed;
+  --foreground: #282828;
+  --card: #fffdf8;
+  --card-foreground: #282828;
+  --popover: #fffdf8;
+  --popover-foreground: #282828;
+  --primary: #af3a03;
+  --primary-foreground: #fffdf8;
+  --secondary: #eee8da;
+  --secondary-foreground: #3c3836;
+  --muted: #eee8da;
+  --muted-foreground: #665c54;
+  --accent: #eee8da;
+  --accent-foreground: #af3a03;
+  --destructive: #9d0006;
+  --border: #d5c4a1;
+  --input: #eee8da;
+  --ring: #af3a03;
+  --chart-1: #9d0006;
+  --chart-2: #79740e;
+  --chart-3: #b57614;
+  --chart-4: #076678;
+  --chart-5: #8f3f71;
+  --sidebar: #eee8da;
+  --sidebar-foreground: #282828;
+  --sidebar-primary: #af3a03;
+  --sidebar-primary-foreground: #fffdf8;
+  --sidebar-accent: #e5dfd1;
+  --sidebar-accent-foreground: #3c3836;
+  --sidebar-border: #d5c4a1;
+  --sidebar-ring: #af3a03;
+}
+
+html[data-theme="light"] body {
+  color-scheme: light;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -33,6 +33,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { const theme = localStorage.getItem("portfolio-theme"); document.documentElement.dataset.theme = theme === "light" ? "light" : "dark"; } catch { document.documentElement.dataset.theme = "dark"; }`,
+          }}
+        />
+      </head>
       <body className="relative overflow-y-auto bg-background">
         <PageTransition>{children}</PageTransition>
         <Analytics />

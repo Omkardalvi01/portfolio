@@ -36,7 +36,7 @@ export default function ProjectCard({
       <AnimatePresence>
         {hovered && (
           <motion.span
-            className="absolute inset-0 block h-full w-full rounded-3xl bg-[#504945]/80"
+            className="absolute inset-0 block h-full w-full rounded-3xl bg-accent/80"
             layoutId="hoverBackground"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { duration: 0.15 } }}
@@ -44,7 +44,7 @@ export default function ProjectCard({
           />
         )}
       </AnimatePresence>
-      <div className="relative z-20 flex h-full min-h-[18rem] w-full flex-col overflow-hidden rounded-lg border-2 border-[#665c54] bg-background shadow-[3px_3px_0_#665c54] transition-all duration-300 hover:shadow-[5px_5px_0_#665c54] sm:shadow-[4px_4px_0_#665c54] sm:hover:shadow-[6px_6px_0_#665c54]">
+      <div className="relative z-20 flex h-full min-h-[18rem] w-full flex-col overflow-hidden rounded-lg border-2 border-border bg-background shadow-[3px_3px_0_var(--border)] transition-all duration-300 hover:shadow-[5px_5px_0_var(--border)] sm:shadow-[4px_4px_0_var(--border)] sm:hover:shadow-[6px_6px_0_var(--border)]">
       {/* Dotted Pattern */}
       <div
         className="absolute inset-0 opacity-20 pointer-events-none"
@@ -58,7 +58,7 @@ export default function ProjectCard({
       <div className="relative z-10 flex h-full flex-col p-4 sm:p-5 space-y-3 sm:space-y-4">
         {/* Title and Links */}
         <div className="flex min-h-14 items-start justify-between gap-3">
-          <h3 className="max-w-[calc(100%-3rem)] text-lg leading-7 sm:text-xl font-bold text-[#ebdbb2] tracking-tight">
+          <h3 className="max-w-[calc(100%-3rem)] text-lg leading-7 sm:text-xl font-bold text-foreground tracking-tight">
             {title}
           </h3>
           <div className="flex space-x-3">
@@ -67,7 +67,7 @@ export default function ProjectCard({
                 href={githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#a89984] hover:text-[#fabd2f] text-base sm:text-lg transition-all duration-300 transform hover:scale-110"
+                className="text-muted-foreground hover:text-primary text-base sm:text-lg transition-all duration-300 transform hover:scale-110"
                 aria-label={`GitHub repository for ${title}`}
               >
                 <FaGithub />
@@ -78,7 +78,7 @@ export default function ProjectCard({
                 href={liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#a89984] hover:text-[#fabd2f] text-base sm:text-lg transition-all duration-300 transform hover:scale-110"
+                className="text-muted-foreground hover:text-primary text-base sm:text-lg transition-all duration-300 transform hover:scale-110"
                 aria-label={`Live demo for ${title}`}
               >
                 <FaExternalLinkAlt />
@@ -88,7 +88,7 @@ export default function ProjectCard({
         </div>
 
         {/* Description */}
-        <p className="text-[#bdae93] text-sm sm:text-base leading-relaxed transition-colors duration-200 hover:text-[#ebdbb2]">
+        <p className="text-muted-foreground text-sm sm:text-base leading-relaxed transition-colors duration-200 hover:text-foreground">
           {description}
         </p>
 
@@ -99,16 +99,16 @@ export default function ProjectCard({
             return (
               <div
                 key={i}
-                className="flex items-center bg-[#3c3836] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg hover:bg-[#504945] transition-colors duration-300"
+                className="flex items-center bg-secondary px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg hover:bg-accent transition-colors duration-300"
               >
                 {Icon ? (
-                  <Icon className={`text-[#fabd2f] text-sm sm:mr-1.5`} />
+                  <Icon className={`text-primary text-sm sm:mr-1.5`} />
                 ) : (
-                  <span className="text-[#d5c4a1] text-xs sm:hidden">
+                  <span className="text-secondary-foreground text-xs sm:hidden">
                     {techItem}
                   </span>
                 )}
-                <span className="text-[#d5c4a1] text-sm hidden sm:inline">
+                <span className="text-secondary-foreground text-sm hidden sm:inline">
                   {techItem}
                 </span>
               </div>

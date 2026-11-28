@@ -44,9 +44,9 @@ const skills = [
 
 export default function TechSkills() {
   return (
-    <section className="py-12 bg-[#32302f] flex flex-col items-center">
+    <section className="flex flex-col items-center bg-secondary py-12">
       {/* Title */}
-      <h2 className="text-2xl md:text-4xl font-bold text-[#ebdbb2] mb-6">
+      <h2 className="mb-6 text-2xl font-bold text-foreground md:text-4xl">
         Tech I have worked with
       </h2>
       {/* Moving Rows */}
@@ -56,10 +56,10 @@ export default function TechSkills() {
           {[...skills, ...skills].map((skill, index) => (
             <div
               key={`row1-${index}`}
-              className="flex items-center p-2 md:p-4 bg-[#3c3836] border-2 border-[#665c54] rounded-md shadow-[6px_6px_0_#665c54] w-28 md:w-48"
+              className="flex w-28 items-center rounded-md border-2 border-border bg-card p-2 shadow-[6px_6px_0_var(--border)] md:w-48 md:p-4"
             >
-              <skill.icon className="w-5 h-5 md:w-8 md:h-8 mr-2 md:mr-4 text-[#ebdbb2]" />
-              <span className="text-[10px] md:text-sm font-medium text-[#ebdbb2]">
+              <skill.icon className="mr-2 h-5 w-5 text-foreground md:mr-4 md:h-8 md:w-8" />
+              <span className="text-[10px] font-medium text-card-foreground md:text-sm">
                 {skill.name}
               </span>
             </div>
@@ -70,10 +70,10 @@ export default function TechSkills() {
           {[...skills, ...skills].map((skill, index) => (
             <div
               key={`row2-${index}`}
-              className="flex items-center p-2 md:p-4 bg-[#3c3836] border-2 border-[#665c54] rounded-md shadow-[-6px_-6px_0_#665c54] w-28 md:w-48"
+              className="flex w-28 items-center rounded-md border-2 border-border bg-card p-2 shadow-[-6px_-6px_0_var(--border)] md:w-48 md:p-4"
             >
-              <skill.icon className="w-5 h-5 md:w-8 md:h-8 mr-2 md:mr-4 text-[#ebdbb2]" />
-              <span className="text-[10px] md:text-sm font-medium text-[#ebdbb2]">
+              <skill.icon className="mr-2 h-5 w-5 text-foreground md:mr-4 md:h-8 md:w-8" />
+              <span className="text-[10px] font-medium text-card-foreground md:text-sm">
                 {skill.name}
               </span>
             </div>

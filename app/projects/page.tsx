@@ -10,9 +10,9 @@ export default function ProjectsPage() {
       <section className="relative z-20 flex min-h-screen flex-col items-start justify-start bg-transparent px-4 py-20 md:px-16">
       <div className="mx-auto mb-10 w-full max-w-6xl">
         {/* Projects Section */}
-        <div className="text-[#ebdbb2] space-y-8">
-          <div className="mx-auto w-full max-w-2xl flex items-center justify-center space-x-2 text-[#fabd2f]">
-            <h2 className="text-4xl font-medium tracking-wide text-[#ebdbb2]">
+        <div className="text-foreground space-y-8">
+          <div className="mx-auto w-full max-w-2xl flex items-center justify-center space-x-2 text-primary">
+            <h2 className="text-4xl font-medium tracking-wide text-foreground">
               my projects
             </h2>
           </div>

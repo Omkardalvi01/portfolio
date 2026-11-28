@@ -2,18 +2,18 @@ import PageBackground from "@/components/PageBackground";
 
 export default function ExperiencePage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-background text-[#ebdbb2]">
+    <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <PageBackground />
       <div className="relative z-20 px-4 py-20 md:px-16">
       <div className="mx-auto mb-10 w-full max-w-2xl">
         <div className="space-y-8">
-          <div className="flex items-center justify-center gap-2 text-[#fabd2f]">
-            <h1 className="text-3xl font-medium tracking-wide text-[#ebdbb2] sm:text-4xl">
+          <div className="flex items-center justify-center gap-2 text-primary">
+            <h1 className="text-3xl font-medium tracking-wide text-foreground sm:text-4xl">
               work experience
             </h1>
           </div>
 
-          <article className="relative w-full overflow-hidden rounded-lg border-2 border-[#665c54] bg-background shadow-[3px_3px_0_#665c54] transition-all duration-300 hover:shadow-[5px_5px_0_#665c54] sm:shadow-[4px_4px_0_#665c54] sm:hover:shadow-[6px_6px_0_#665c54]">
+          <article className="relative w-full overflow-hidden rounded-lg border-2 border-border bg-background shadow-[3px_3px_0_var(--border)] transition-all duration-300 hover:shadow-[5px_5px_0_var(--border)] sm:shadow-[4px_4px_0_var(--border)] sm:hover:shadow-[6px_6px_0_var(--border)]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-20"
@@ -26,10 +26,10 @@ export default function ExperiencePage() {
             <div className="relative z-10 space-y-4 p-4 sm:p-5">
               <div>
                 <h2 className="text-xl font-bold tracking-tight">AI Intern</h2>
-                <p className="mt-1 text-sm text-[#a89984]">Digikendr Marketing firm</p>
+                <p className="mt-1 text-sm text-muted-foreground">Digikendr Marketing firm</p>
               </div>
 
-              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#bdae93] sm:text-base">
+              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 <li>
                   Engineered a LangGraph multi-agent advertising system that
                   matched CTR, ROAS, etc. against campaign objectives to guide
@@ -66,7 +66,7 @@ export default function ExperiencePage() {
                   (skill) => (
                     <span
                       key={skill}
-                      className="rounded-lg bg-[#3c3836] px-3 py-1.5 text-sm text-[#d5c4a1]"
+                      className="rounded-lg bg-secondary px-3 py-1.5 text-sm text-secondary-foreground"
                     >
                       {skill}
                     </span>
