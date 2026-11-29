@@ -214,66 +214,17 @@ html[data-theme="light"] body {
   transform: scaleX(-1) scale(1.2);
 }
 
-.theme-toggle {
-  display: flex;
-  width: 44px;
-  height: 28px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #777;
-  background: #171719;
-  padding: 3px;
-  transition: background-color 160ms ease, border-color 160ms ease;
+.pokemon-theme-button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
-.theme-toggle:hover {
-  border-color: #b8b8b8;
-}
-
-html[data-theme="light"] .theme-toggle {
-  border-color: #a89984;
-  background: #fffdf8;
-}
-
-html[data-theme="light"] .theme-toggle:hover {
-  border-color: #665c54;
-}
-
-.theme-toggle:focus-visible {
+.pokemon-theme-button:focus-visible {
   outline: 2px solid var(--ring);
-  outline-offset: 3px;
-}
-
-.theme-toggle-track {
-  position: relative;
-  display: block;
-  width: 34px;
-  height: 18px;
-  border: 1px solid #777;
-  transition: border-color 160ms ease;
-}
-
-html[data-theme="light"] .theme-toggle-track {
-  border-color: #a89984;
-}
-
-.theme-toggle-thumb {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  width: 12px;
-  height: 12px;
-  background: #c8c8c8;
-  transition: left 160ms ease, right 160ms ease, background-color 160ms ease;
-}
-
-.theme-toggle-thumb.is-light {
-  right: auto;
-  left: 2px;
-}
-
-html[data-theme="light"] .theme-toggle-thumb {
-  background: #af3a03;
+  outline-offset: 4px;
 }
 
 @keyframes page-ripple-cover {
@@ -299,7 +250,7 @@ html[data-theme="light"] .theme-toggle-thumb {
   inset: 0;
   z-index: 60;
   pointer-events: none;
-  background: var(--background);
+  background: var(--ripple-color, var(--background));
 }
 
 .page-ripple-cover {

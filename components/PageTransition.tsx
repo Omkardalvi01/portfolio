@@ -9,7 +9,11 @@ import {
 import type { CSSProperties } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
-import { PageNavigationContext } from "@/components/PageNavigationContext";
+import {
+  PageNavigationContext,
+  ThemeTransitionContext,
+  type ChangeThemeFromPokemon,
+} from "@/components/PageNavigationContext";
 
 const coverDuration = 520;
 const revealDuration = 560;
@@ -29,10 +33,11 @@ function playGunCockingSound() {
 }
 
 type Ripple = {
-  href: string;
+  href: string | null;
   x: number;
   y: number;
   radius: number;
+  color?: string;
 };
 
 export default function PageTransition({
@@ -43,6 +48,8 @@ export default function PageTransition({
   const pathname = usePathname();
   const router = useRouter();
   const navigationTimer = useRef<number | null>(null);
+  const themeTimer = useRef<number | null>(null);
+  const themeRevealTimer = useRef<number | null>(null);
   const [ripple, setRipple] = useState<Ripple | null>(null);
   const [ripplePhase, setRipplePhase] = useState<"cover" | "reveal" | null>(null);
 
@@ -84,6 +91,61 @@ export default function PageTransition({
     [pathname, ripple, router],
   );
 
+  const changeThemeFromPokemon = useCallback<ChangeThemeFromPokemon>(
+    (theme, origin) => {
+      if (document.documentElement.dataset.theme === theme || ripple) return;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.dataset.theme = theme;
+        try {
+          localStorage.setItem("portfolio-theme", theme);
+        } catch {
+          // Theme still works for this page view when storage is unavailable.
+        }
+        return;
+      }
+
+      const bounds = origin.getBoundingClientRect();
+      const x = bounds.left + bounds.width / 2;
+      const y = bounds.top + bounds.height / 2;
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const radius = Math.ceil(
+        Math.max(
+          Math.hypot(x, y),
+          Math.hypot(width - x, y),
+          Math.hypot(x, height - y),
+          Math.hypot(width - x, height - y),
+        ),
+      );
+
+      setRipple({
+        href: null,
+        x,
+        y,
+        radius,
+        color: theme === "light" ? "#f7f4ed" : "#000000",
+      });
+      setRipplePhase("cover");
+      themeTimer.current = window.setTimeout(() => {
+        document.documentElement.dataset.theme = theme;
+        try {
+          localStorage.setItem("portfolio-theme", theme);
+        } catch {
+          // Theme still works for this page view when storage is unavailable.
+        }
+        setRipplePhase("reveal");
+        themeTimer.current = null;
+        themeRevealTimer.current = window.setTimeout(() => {
+          setRipple(null);
+          setRipplePhase(null);
+          themeRevealTimer.current = null;
+        }, revealDuration);
+      }, coverDuration);
+    },
+    [ripple],
+  );
+
   useEffect(() => {
     if (!ripple || pathname !== ripple.href) return;
 
@@ -106,6 +168,12 @@ export default function PageTransition({
       if (navigationTimer.current !== null) {
         window.clearTimeout(navigationTimer.current);
       }
+      if (themeTimer.current !== null) {
+        window.clearTimeout(themeTimer.current);
+      }
+      if (themeRevealTimer.current !== null) {
+        window.clearTimeout(themeRevealTimer.current);
+      }
     },
     [],
   );
@@ -115,22 +183,25 @@ export default function PageTransition({
         "--ripple-x": `${ripple.x}px`,
         "--ripple-y": `${ripple.y}px`,
         "--ripple-radius": `${ripple.radius}px`,
+        ...(ripple.color ? { "--ripple-color": ripple.color } : {}),
       } as CSSProperties)
     : undefined;
 
   return (
     <PageNavigationContext.Provider value={navigateFromNavbar}>
-      <div className="relative min-h-screen" data-ripple-active={Boolean(ripple)}>
-        <div key={pathname} className="pb-56 sm:pb-0">{children}</div>
-        <Navbar />
-        {ripple && ripplePhase && (
-          <div
-            aria-hidden="true"
-            className={`page-ripple page-ripple-${ripplePhase}`}
-            style={rippleStyle}
-          />
-        )}
-      </div>
+      <ThemeTransitionContext.Provider value={changeThemeFromPokemon}>
+        <div className="relative min-h-screen" data-ripple-active={Boolean(ripple)}>
+          <div key={pathname} className="pb-56 sm:pb-0">{children}</div>
+          <Navbar />
+          {ripple && ripplePhase && (
+            <div
+              aria-hidden="true"
+              className={`page-ripple page-ripple-${ripplePhase}`}
+              style={rippleStyle}
+            />
+          )}
+        </div>
+      </ThemeTransitionContext.Provider>
     </PageNavigationContext.Provider>
   );
 }

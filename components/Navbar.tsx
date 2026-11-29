@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BriefcaseBusiness, Code2, UserRound } from "lucide-react";
 import { useNavbarNavigation } from "@/components/PageNavigationContext";
-import { useEffect, useState } from "react";
 
 const navigation = [
   { href: "/", label: "Home", Icon: UserRound },
@@ -17,22 +16,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const navigate = useNavbarNavigation();
   const activeIndex = navigation.findIndex(({ href }) => href === pathname);
-  const [isLight, setIsLight] = useState(false);
-
-  useEffect(() => {
-    setIsLight(document.documentElement.dataset.theme === "light");
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = isLight ? "dark" : "light";
-    document.documentElement.dataset.theme = nextTheme;
-    try {
-      localStorage.setItem("portfolio-theme", nextTheme);
-    } catch {
-      // Theme still works for this page view when storage is unavailable.
-    }
-    setIsLight(nextTheme === "light");
-  };
 
   return (
     <div className="pointer-events-none fixed bottom-0 left-0 z-50 w-full">
@@ -98,18 +81,6 @@ export default function Navbar() {
           </div>
         </nav>
       </div>
-      <button
-        type="button"
-        onClick={toggleTheme}
-        aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
-        aria-pressed={isLight}
-        title={`Switch to ${isLight ? "dark" : "light"} mode`}
-        className="theme-toggle pointer-events-auto fixed right-5 top-5 sm:right-8 sm:top-8"
-      >
-        <span aria-hidden="true" className="theme-toggle-track">
-          <span className={`theme-toggle-thumb${isLight ? " is-light" : ""}`} />
-        </span>
-      </button>
     </div>
   );
 }
