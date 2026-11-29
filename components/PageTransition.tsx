@@ -18,6 +18,7 @@ import {
 const coverDuration = 520;
 const revealDuration = 560;
 
+/* Sound effect disabled while reviewing the page transition UX.
 function playGunCockingSound() {
   try {
     const audio = new Audio(
@@ -31,6 +32,7 @@ function playGunCockingSound() {
     // Keep navigation working if the browser blocks audio playback.
   }
 }
+*/
 
 type Ripple = {
   href: string | null;
@@ -56,7 +58,7 @@ export default function PageTransition({
   const navigateFromNavbar = useCallback(
     (href: string) => {
       if (href === pathname || ripple) return;
-      playGunCockingSound();
+      // playGunCockingSound();
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         router.push(href);
