@@ -58,8 +58,11 @@ export default function PageTransition({
 
       const width = window.innerWidth;
       const height = window.innerHeight;
-      const darkrai = document.querySelector<HTMLElement>("[data-darkrai]");
-      const bounds = darkrai?.getBoundingClientRect();
+      const isLight = document.documentElement.dataset.theme === "light";
+      const rippleOrigin = document.querySelector<HTMLElement>(
+        isLight ? "[data-reshiram]" : "[data-zekrom]",
+      );
+      const bounds = rippleOrigin?.getBoundingClientRect();
       const x = bounds ? bounds.left + bounds.width / 2 : width - 64;
       const y = bounds ? bounds.top + bounds.height / 2 : height - 72;
       const radius = Math.ceil(

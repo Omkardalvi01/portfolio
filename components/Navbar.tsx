@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BriefcaseBusiness, Code2, Moon, Sun, UserRound } from "lucide-react";
+import { BriefcaseBusiness, Code2, UserRound } from "lucide-react";
 import { useNavbarNavigation } from "@/components/PageNavigationContext";
 import { useEffect, useState } from "react";
 
@@ -104,9 +104,11 @@ export default function Navbar() {
         aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
         aria-pressed={isLight}
         title={`Switch to ${isLight ? "dark" : "light"} mode`}
-        className="pointer-events-auto fixed right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-card text-muted-foreground shadow-lg transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:right-8 sm:top-8"
+        className="theme-toggle pointer-events-auto fixed right-5 top-5 sm:right-8 sm:top-8"
       >
-        {isLight ? <Moon aria-hidden="true" size={19} /> : <Sun aria-hidden="true" size={19} />}
+        <span aria-hidden="true" className="theme-toggle-track">
+          <span className={`theme-toggle-thumb${isLight ? " is-light" : ""}`} />
+        </span>
       </button>
     </div>
   );
